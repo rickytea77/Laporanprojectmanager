@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Improvement Evaluation Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 98%;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.3);
+            object-fit: cover;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-avatar:hover {
+            border-color: rgba(255,255,255,0.6);
+            transform: scale(1.05);
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .user-role {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .header-info > div {
+            flex: 1;
+        }
+
+        .header-info label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .header-display {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .header-display:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .edit-icon {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-left: 10px;
+        }
+
+        .header-info input {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .header-info input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .header-info input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .controls {
+            padding: 20px 30px;
+            background: #f7fafc;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2d3748;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f7fafc;
+            border-color: #cbd5e0;
+        }
+
+        .btn-danger {
+            background: #fc8181;
+            color: white;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background: #f56565;
+        }
+
+        .auto-save-indicator {
+            margin-left: auto;
+            color: #4a5568;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .cell-display {
+            padding: 8px;
+            min-height: 40px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            word-wrap: break-word;
+        }
+
+        .cell-display:hover {
+            background: #edf2f7;
+        }
+
+        .cell-display.empty {
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .cell-edit {
+            display: none;
+        }
+
+        .cell-edit.active {
+            display: block;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .status-completed {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-progress {
+            background: #feebc8;
+            color: #7c2d12;
+        }
+
+        .status-pending {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .image-upload {
+            width: 100px;
+            height: 80px;
+            border: 2px dashed #cbd5e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+
+        .image-upload:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .image-preview {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .evidence-cell {
+            display: flex;
+            gap: 10px;
+        }
+
+        .evidence-cell > div {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .evidence-cell small {
+            font-size: 11px;
+            color: #718096;
+        }
+
+        .delete-btn {
+            background: #fc8181;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #f56565;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            .header-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Site Improvement Evaluation Report</h1>
+            
+            <div class="user-info">
+                <img id="userAvatar" src="https://ui-avatars.com/api/?name=Muhammad+Alim&background=667eea&color=fff&size=120&bold=true" alt="Muhammad Alim" class="user-avatar" onclick="changeAvatar()">
+                <div class="user-details">
+                    <div class="user-name">Muhammad Alim</div>
+                    <div class="user-role">Project Manager</div>
+                </div>
+            </div>
+            
+            <div class="header-info">
+                <div>
+                    <label>Periode</label>
+                    <div id="periodeDisplay" class="header-display" onclick="editHeader('periode')">
+                        <span>Oktober - Desember 2025</span>
+                        <span class="edit-icon">✏️</span>
+                    </div>
+                    <input type="text" id="periodeInput" style="display: none;" value="Oktober - Desember 2025" placeholder="Masukkan periode">
+                </div>
+                <div>
+                    <label>Location</label>
+                    <div id="locationDisplay" class="header-display" onclick="editHeader('location')">
+                        <span>Aden site THE-HSM</span>
+                        <span class="edit-icon">✏️</span>
+                    </div>
+                    <input type="text" id="locationInput" style="display: none;" value="Aden site THE-HSM" placeholder="Masukkan lokasi">
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="addRow()">
+                <span>➕</span> Tambah Baris
+            </button>
+            <button class="btn btn-secondary" onclick="exportData()">
+                <span>💾</span> Export Data
+            </button>
+            <button class="btn btn-secondary" onclick="importData()">
+                <span>📥</span> Import Data
+            </button>
+            <button class="btn btn-danger" onclick="clearAllData()">
+                <span>🗑️</span> Hapus Semua
+            </button>
+            <div class="auto-save-indicator">
+                <span>💾 Auto-save aktif </span>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="evaluationTable">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">NO</th>
+                        <th style="width: 100px;">Date</th>
+                        <th style="width: 150px;">Category</th>
+                        <th style="width: 150px;">Item / Area</th>
+                        <th style="width: 250px;">Findings</th>
+                        <th style="width: 250px;">Issue</th>
+                        <th style="width: 250px;">Action Plan</th>
+                        <th style="width: 180px;">PIC</th>
+                        <th style="width: 120px;">Status</th>
+                        <th style="width: 220px;">Evidence (Before/After)</th>
+                        <th style="width: 100px;">Target</th>
+                        <th style="width: 200px;">Notes</th>
+                        <th style="width: 80px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let rowCount = 0;
+        const DB_NAME = 'SiteEvaluationDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'evaluationData';
+        let db;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve(db);
+                };
+                request.onupgradeneeded = (event) => {
+                    db = event.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                    }
+                };
+            });
+        }
+
+        function saveToIndexedDB(data) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.put({ id: 'mainData', ...data });
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function loadFromIndexedDB() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readonly');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.get('mainData');
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', async function() {
+            try {
+                await initDB();
+                await loadFromStorage();
+            } catch (error) {
+                console.error('Error initializing:', error);
+                addRow();
+            }
+        });
+
+        async function loadFromStorage() {
+            try {
+                const savedData = await loadFromIndexedDB();
+                if (savedData) {
+                    if (savedData.userAvatar) {
+                        document.getElementById('userAvatar').src = savedData.userAvatar;
+                    }
+                    if (savedData.periode) {
+                        document.getElementById('periodeInput').value = savedData.periode;
+                        document.getElementById('periodeDisplay').querySelector('span').textContent = savedData.periode;
+                    }
+                    if (savedData.location) {
+                        document.getElementById('locationInput').value = savedData.location;
+                        document.getElementById('locationDisplay').querySelector('span').textContent = savedData.location;
+                    }
+                    if (savedData.rows && savedData.rows.length > 0) {
+                        savedData.rows.forEach(rowData => addRowWithData(rowData));
+                    } else {
+                        addRow();
+                    }
+                } else {
+                    addRow();
+                }
+            } catch (error) {
+                console.error('Error loading:', error);
+                addRow();
+            }
+        }
+
+        function changeAvatar() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('userAvatar').src = e.target.result;
+                        saveData();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function getStatusText(status) {
+            const map = {
+                'pending': 'Pending',
+                'progress': 'In Progress',
+                'completed': 'Completed'
+            };
+            return map[status] || status;
+        }
+
+        function addRowWithData(rowData) {
+            rowCount++;
+            const tbody = document.getElementById('tableBody');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${rowCount}</td>
+                <td>
+                    <div class="cell-display ${rowData.date ? '' : 'empty'}" onclick="editCell(this)">${rowData.date || 'Klik untuk isi'}</div>
+                    <input type="date" class="cell-edit" value="${rowData.date || ''}" onblur="saveCell(this)">
+                </td>
+                <td>
+                    <div class="cell-display ${rowData.category ? '' : 'empty'}" onclick="editCell(this)">${rowData.category || 'Klik untuk isi'}</div>
+                    <input type="text" class="cell-edit" value="${rowData.category || ''}" onblur="saveCell(this)">
+                </td>
+                <td>
+                    <div class="cell-display ${rowData.item ? '' : 'empty'}" onclick="editCell(this)">${rowData.item || 'Klik untuk isi'}</div>
+                    <input type="text" class="cell-edit" value="${rowData.item || ''}" onblur="saveCell(this)">
+                </td>
+                <td>
+                    <div class="cell-display ${rowData.findings ? '' : 'empty'}" onclick="editCell(this)">${rowData.findings || 'Klik untuk isi'}</div>
+                    <textarea class="cell-edit" onblur="saveCell(this)">${rowData.findings || ''}</textarea>
+                </td>
+                <td>
+                    <div class="cell-display ${rowData.issue ? '' : 'empty'}" onclick="editCell(this)">${rowData.issue || 'Klik untuk isi'}</div>
+                    <textarea class="cell-edit" onblur="saveCell(this)">${rowData.issue || ''}</textarea>
+                </td>
+                <td>
+                    <div class="cell-display ${rowData.action ? '' : 'empty'}" onclick="editCell(this)">${rowData.action || 'Klik untuk isi'}</div>
+                    <textarea class="cell-edit" onblur="saveCell(this)">${rowData.action || ''}</textarea>
+                </td>
+                <td>
+                    <div class="cell-display ${rowData.pic ? '' : 'empty'}" onclick="editCell(this)">${rowData.pic || 'Klik untuk isi'}</div>
+                    <input type="text" class="cell-edit" value="${rowData.pic || ''}" onblur="saveCell(this)">
+                </td>
+                <td>
+                    ${rowData.status ? 
+                        `<div class="cell-display" onclick="editStatusCell(this)"><span class="status-badge status-${rowData.status}">${getStatusText(rowData.status)}</span></div>` :
+                        `<div class="cell-display empty" onclick="editStatusCell(this)">Klik pilih</div>`
+                    }
+                    <select class="cell-edit" onchange="updateStatus(this)" onblur="saveStatusCell(this)">
+                        <option value="">Pilih Status</option>
+                        <option value="pending" ${rowData.status === 'pending' ? 'selected' : ''}>Pending</option>
+                        <option value="progress" ${rowData.status === 'progress' ? 'selected' : ''}>In Progress</option>
+                        <option value="completed" ${rowData.status === 'completed' ? 'selected' : ''}>Completed</option>
+                    </select>
+                </td>
+                <td>
+                    <div class="evidence-cell">
+                        <div>
+                            <small>Before:</small>
+                            ${rowData.imageBefore ? 
+                                `<img src="${rowData.imageBefore}" class="image-preview" onclick="uploadImage(this, 'before')">` :
+                                `<div class="image-upload" onclick="uploadImage(this, 'before')">📷</div>`
+                            }
+                        </div>
+                        <div>
+                            <small>After:</small>
+                            ${rowData.imageAfter ? 
+                                `<img src="${rowData.imageAfter}" class="image-preview" onclick="uploadImage(this, 'after')">` :
+                                `<div class="image-upload" onclick="uploadImage(this, 'after')">📷</div>`
+                            }
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="cell-display ${rowData.target ? '' : 'empty'}" onclick="editCell(this)">${rowData.target || 'Klik untuk isi'}</div>
+                    <input type="date" class="cell-edit" value="${rowData.target || ''}" onblur="saveCell(this)">
+                </td>
+                <td>
+                    <div class="cell-display ${rowData.notes ? '' : 'empty'}" onclick="editCell(this)">${rowData.notes || 'Klik untuk isi'}</div>
+                    <textarea class="cell-edit" onblur="saveCell(this)">${rowData.notes || ''}</textarea>
+                </td>
+                <td><button class="delete-btn" onclick="deleteRow(this)">🗑️</button></td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        function editHeader(type) {
+            const display = document.getElementById(type + 'Display');
+            const input = document.getElementById(type + 'Input');
+            display.style.display = 'none';
+            input.style.display = 'block';
+            input.focus();
+            input.onblur = () => saveHeader(type);
+            input.onkeypress = (e) => {
+                if (e.key === 'Enter') saveHeader(type);
+            };
+        }
+
+        function saveHeader(type) {
+            const display = document.getElementById(type + 'Display');
+            const input = document.getElementById(type + 'Input');
+            const newValue = input.value.trim() || (type === 'periode' ? 'Oktober - Desember 2025' : 'Aden site THE-HSM');
+            input.value = newValue;
+            display.querySelector('span').textContent = newValue;
+            input.style.display = 'none';
+            display.style.display = 'flex';
+            saveData();
+        }
+
+        function addRow() {
+            addRowWithData({});
+            saveData();
+        }
+
+        function editCell(displayDiv) {
+            const td = displayDiv.parentElement;
+            const input = td.querySelector('.cell-edit');
+            displayDiv.style.display = 'none';
+            input.style.display = 'block';
+            input.classList.add('active');
+            input.focus();
+        }
+
+        function saveCell(input) {
+            setTimeout(() => {
+                const td = input.parentElement;
+                const displayDiv = td.querySelector('.cell-display');
+                const value = input.value.trim();
+                if (value) {
+                    displayDiv.textContent = value;
+                    displayDiv.classList.remove('empty');
+                } else {
+                    displayDiv.textContent = 'Klik untuk isi';
+                    displayDiv.classList.add('empty');
+                }
+                input.style.display = 'none';
+                input.classList.remove('active');
+                displayDiv.style.display = 'block';
+                saveData();
+            }, 100);
+        }
+
+        function editStatusCell(displayDiv) {
+            const td = displayDiv.parentElement;
+            const select = td.querySelector('.cell-edit');
+            displayDiv.style.display = 'none';
+            select.style.display = 'block';
+            select.focus();
+        }
+
+        function saveStatusCell(select) {
+            const td = select.parentElement;
+            const displayDiv = td.querySelector('.cell-display');
+            const value = select.value;
+            if (value) {
+                const statusText = select.options[select.selectedIndex].text;
+                displayDiv.innerHTML = `<span class="status-badge status-${value}">${statusText}</span>`;
+                displayDiv.classList.remove('empty');
+            } else {
+                displayDiv.textContent = 'Klik pilih';
+                displayDiv.classList.add('empty');
+            }
+            select.style.display = 'none';
+            displayDiv.style.display = 'block';
+            saveData();
+        }
+
+        function updateStatus(select) {
+            saveStatusCell(select);
+        }
+
+        function uploadImage(element, type) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        if (element.tagName === 'IMG') {
+                            element.src = e.target.result;
+                        } else {
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            img.className = 'image-preview';
+                            img.onclick = function() { uploadImage(img, type); };
+                            element.parentElement.replaceChild(img, element);
+                        }
+                        saveData();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function deleteRow(btn) {
+            if (confirm('Hapus baris ini?')) {
+                btn.closest('tr').remove();
+                updateRowNumbers();
+                saveData();
+            }
+        }
+
+        function updateRowNumbers() {
+            const rows = document.querySelectorAll('#tableBody tr');
+            rows.forEach((row, index) => {
+                row.querySelector('td:first-child').textContent = index + 1;
+            });
+            rowCount = rows.length;
+        }
+
+        function saveData() {
+            const rows = document.querySelectorAll('#tableBody tr');
+            const tableData = [];
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                const evidenceImgs = cells[9].querySelectorAll('img');
+                tableData.push({
+                    date: cells[1].querySelector('.cell-edit')?.value || '',
+                    category: cells[2].querySelector('.cell-edit')?.value || '',
+                    item: cells[3].querySelector('.cell-edit')?.value || '',
+                    findings: cells[4].querySelector('.cell-edit')?.value || '',
+                    issue: cells[5].querySelector('.cell-edit')?.value || '',
+                    action: cells[6].querySelector('.cell-edit')?.value || '',
+                    pic: cells[7].querySelector('.cell-edit')?.value || '',
+                    status: cells[8].querySelector('.cell-edit')?.value || '',
+                    imageBefore: evidenceImgs[0]?.src || '',
+                    imageAfter: evidenceImgs[1]?.src || '',
+                    target: cells[10].querySelector('.cell-edit')?.value || '',
+                    notes: cells[11].querySelector('.cell-edit')?.value || ''
+                });
+            });
+            const dataToSave = {
+                userAvatar: document.getElementById('userAvatar').src,
+                periode: document.getElementById('periodeInput').value,
+                location: document.getElementById('locationInput').value,
+                rows: tableData
+            };
+            saveToIndexedDB(dataToSave).catch(e => console.error('Save error:', e));
+        }
+
+        function exportData() {
+            const periode = document.getElementById('periodeInput').value;
+            const location = document.getElementById('locationInput').value;
+            const rows = document.querySelectorAll('#tableBody tr');
+            let csv = `Site Improvement Evaluation Report\nPeriode: ${periode}\nLocation: ${location}\n\n`;
+            csv += 'NO,Date,Category,Item/Area,Findings,Issue,Action Plan,PIC,Status,Target,Notes\n';
+            rows.forEach((row, index) => {
+                const cells = row.querySelectorAll('td');
+                const data = [
+                    index + 1,
+                    cells[1].querySelector('.cell-edit')?.value || '',
+                    cells[2].querySelector('.cell-edit')?.value || '',
+                    cells[3].querySelector('.cell-edit')?.value || '',
+                    cells[4].querySelector('.cell-edit')?.value || '',
+                    cells[5].querySelector('.cell-edit')?.value || '',
+                    cells[6].querySelector('.cell-edit')?.value || '',
+                    cells[7].querySelector('.cell-edit')?.value || '',
+                    cells[8].querySelector('.status-badge')?.textContent || '',
+                    cells[10].querySelector('.cell-edit')?.value || '',
+                    cells[11].querySelector('.cell-edit')?.value || ''
+                ];
+                csv += data.map(d => `"${String(d).replace(/"/g, '""')}"`).join(',') + '\n';
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `evaluation-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData() {
+            if (confirm('Import data? Data saat ini akan ditimpa.')) {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.csv';
+                input.onchange = function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            try {
+                                const lines = e.target.result.split('\n');
+                                document.getElementById('tableBody').innerHTML = '';
+                                rowCount = 0;
+                                for (let i = 4; i < lines.length; i++) {
+                                    if (lines[i].trim()) {
+                                        const values = lines[i].match(/(".*?"|[^,]+)(?=\s*,|\s*$)/g) || [];
+                                        if (values.length > 1) {
+                                            addRowWithData({
+                                                date: values[1]?.replace(/"/g, '') || '',
+                                                category: values[2]?.replace(/"/g, '') || '',
+                                                item: values[3]?.replace(/"/g, '') || '',
+                                                findings: values[4]?.replace(/"/g, '') || '',
+                                                issue: values[5]?.replace(/"/g, '') || '',
+                                                action: values[6]?.replace(/"/g, '') || '',
+                                                pic: values[7]?.replace(/"/g, '') || '',
+                                                status: values[8]?.toLowerCase().replace(/[^a-z]/g, '') || '',
+                                                target: values[9]?.replace(/"/g, '') || '',
+                                                notes: values[10]?.replace(/"/g, '') || ''
+                                            });
+                                        }
+                                    }
+                                }
+                                saveData();
+                                alert('Data berhasil di-import!');
+                            } catch (error) {
+                                console.error('Import error:', error);
+                                alert('Gagal import data.');
+                            }
+                        };
+                        reader.readAsText(file);
+                    }
+                };
+                input.click();
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Hapus semua data? Tidak bisa dibatalkan!')) {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                store.delete('mainData');
+                transaction.oncomplete = () => location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
